@@ -3,7 +3,7 @@ import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
 import CreatorCallout from '../../components/CreatorCallout.astro';
-import { PERSON_ID, SITE_URL, buildCopyAttribution } from '../../lib/brand';
+import { PERSON, PERSON_ID, SITE_URL, buildCopyAttribution, withUtm } from '../../lib/brand';
 
 export async function getStaticPaths() {
   const ideas = await getCollection('ideas');
@@ -263,7 +263,18 @@ const breadcrumbJsonLd = {
   <div class="iv2-layout">
     <div class="iv2-main">
       <article class="idea-prose iv2-prose">
+        <p class="iv2-article-byline">
+          Curated by <a href={withUtm(PERSON.url, 'article', 'byline', currentSlug)} target="_blank" rel="author noopener">{PERSON.name}</a> (<a href="/about/" rel="prefetch">bynoor.io</a>) · Updated <time datetime={publishedStr}>{publishedStr}</time>
+        </p>
         <Content />
+        <footer class="iv2-article-foot">
+          <p>
+            Published on <strong>Nebula</strong> by <a href={withUtm(PERSON.url, 'article', 'footer', currentSlug)} target="_blank" rel="author noopener">{PERSON.name}</a> ({PERSON.arabicName}), software engineer and bilingual tech speaker in {PERSON.location}.
+            Book a talk or workshop at <a href={withUtm(PERSON.speakingUrl, 'article', 'speaking', currentSlug)} target="_blank" rel="noopener">bynoor.io/speaking</a>,
+            browse slides at <a href={withUtm(PERSON.slidesUrl, 'article', 'slides', currentSlug)} target="_blank" rel="noopener">present.bynoor.io</a>,
+            or connect on <a href={PERSON.linkedin} target="_blank" rel="me noopener">LinkedIn</a> and <a href={PERSON.instagram} target="_blank" rel="me noopener">Instagram (@bynoor.io)</a>.
+          </p>
+        </footer>
       </article>
 
       {stealTake && (
