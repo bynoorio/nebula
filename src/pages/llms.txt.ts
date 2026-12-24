@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content';
 import { PERSON, SITE_URL, noDash } from '../lib/brand';
-import { countryTags } from '../lib/tagAr';
+import { canonicalTag, countryTags } from '../lib/tagAr';
 
 const clean = (v: string) => (v || '').trim();
 const missing = (v: string) => clean(v) === '' || clean(v).toUpperCase() === 'MISSING';
@@ -10,13 +10,14 @@ export async function GET() {
     (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime()
   );
 
+  const tagPages = new Set(ideas.flatMap((i) => i.data.tags));
   const countryCount = new Map<string, number>();
   const sectorCount = new Map<string, number>();
   for (const i of ideas) {
     for (const t of i.data.tags) {
       if (countryTags.has(t)) countryCount.set(t, (countryCount.get(t) || 0) + 1);
     }
-    const s = clean(i.data.sector).split('/')[0].toLowerCase();
+    const s = canonicalTag(clean(i.data.sector).split('/')[0]);
     if (s) sectorCount.set(s, (sectorCount.get(s) || 0) + 1);
   }
   const countries = [...countryCount.entries()].sort((a, b) => b[1] - a[1]);
@@ -74,7 +75,11 @@ export async function GET() {
     '',
     '## Top sectors',
     '',
-    ...sectors.map(([s, n]) => `- [${s}](${SITE_URL}/tags/${s}/): ${n} sparks`),
+    ...sectors.map(([s, n]) =>
+      tagPages.has(s)
+        ? `- [${s}](${SITE_URL}/tags/${s}/): ${n} sparks`
+        : `- ${s}: ${n} sparks`
+    ),
     '',
     '## Recent sparks',
     '',

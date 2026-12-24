@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2024-11-07
 company: "Mercari"
 country: "Japan"
-sector: "e-commerce/marketplace"
+sector: "ecommerce/marketplace"
 stage: "late-stage/public"
 founded: "2013"
 amountRaised: ""

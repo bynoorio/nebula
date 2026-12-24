@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2026-08-28
 company: "BASE, Inc."
 country: "Japan"
-sector: "e-commerce/marketplace"
+sector: "ecommerce/marketplace"
 stage: "late-stage/public"
 founded: "2012"
 amountRaised: ""

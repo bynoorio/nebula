@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2026-09-28
 company: "Nykaa"
 country: "India"
-sector: "e-commerce"
+sector: "ecommerce"
 stage: "Public (listed 2021)"
 founded: "2012"
 amountRaised: "₹5,300 crore IPO"

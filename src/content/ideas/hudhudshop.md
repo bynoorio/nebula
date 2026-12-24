@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2024-12-09
 company: "Hudhudshop"
 country: "Qatar"
-sector: "e-commerce/marketplace"
+sector: "ecommerce/marketplace"
 stage: "pre-seed"
 founded: "2021"
 amountRaised: "Six-figure USD (undisclosed)"

@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2026-09-28
 company: "Shopify"
 country: "Canada"
-sector: "e-commerce"
+sector: "ecommerce"
 stage: "public"
 founded: "2006"
 amountSource: "MISSING"

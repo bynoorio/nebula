@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2026-09-28
 company: "Konga"
 country: "Nigeria"
-sector: "e-commerce"
+sector: "ecommerce"
 stage: "acquired"
 founded: "2012"
 amountRaised: "$108M pre-acquisition rounds"

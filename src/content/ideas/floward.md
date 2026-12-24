@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2026-09-28
 company: "Floward"
 country: "Kuwait"
-sector: "e-commerce"
+sector: "ecommerce"
 stage: "Series C"
 founded: "2017"
 amountRaised: "$156M Series C"

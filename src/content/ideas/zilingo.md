@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2023-01-20
 company: "Zilingo"
 country: "Singapore"
-sector: "e-commerce"
+sector: "ecommerce"
 stage: "Series D"
 founded: "2015"
 amountRaised: "$308M total (incl. $226M Series D)"

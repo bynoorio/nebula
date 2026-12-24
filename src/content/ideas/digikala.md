@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2026-09-28
 company: "Digikala"
 country: "Iran"
-sector: "e-commerce"
+sector: "ecommerce"
 stage: "late-stage"
 founded: "2006"
 valuation: "$500M (Aug 2024 MCI deal)"

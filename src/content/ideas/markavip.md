@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2022-01-23
 company: "MarkaVIP"
 country: "Jordan"
-sector: "e-commerce/marketplace"
+sector: "ecommerce/marketplace"
 stage: "Series B"
 founded: "2010"
 amountRaised: "$3M seed + $5M Series A (Dec 2011) + $10M Series B (Apr 2012)"

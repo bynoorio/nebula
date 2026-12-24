@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2026-08-11
 company: "Sea Group"
 country: "Singapore"
-sector: "e-commerce"
+sector: "ecommerce"
 stage: "public"
 founded: "2009"
 amountRaised: ""

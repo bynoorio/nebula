@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2021-06-07
 company: "OpenSooq"
 country: "Jordan"
-sector: "e-commerce"
+sector: "ecommerce"
 amountRaised: "$24M (Jun 2021)"
 amountSource: "Wamda"
 status: "operating"

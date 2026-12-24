@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2025-11-05
 company: "Coupang"
 country: "South Korea"
-sector: "e-commerce"
+sector: "ecommerce"
 stage: "public"
 founded: "2010"
 amountRaised: ""

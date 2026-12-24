@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2025-10-06
 company: "Trendyol"
 country: "Turkey"
-sector: "e-commerce"
+sector: "ecommerce"
 stage: "late-stage"
 founded: "2010"
 amountRaised: "$1.5B round"
