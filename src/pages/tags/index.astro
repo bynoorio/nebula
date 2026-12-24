@@ -35,7 +35,7 @@ const countrySparkTotal = countryEntries.reduce((n, e) => n + e.count, 0);
 ---
 
 <Base
-  title="Explore 🧭 — Nebula"
+  title="Explore | Nebula"
   description="Browse startup playbooks by country, sector, tech, and business models."
   activePath="/tags"
 >
@@ -83,7 +83,7 @@ const countrySparkTotal = countryEntries.reduce((n, e) => n + e.count, 0);
               <a
                 class="country-card"
                 rel="prefetch"
-                href={`/tags/${tag}`}
+                href={`/tags/${tag}/`}
                 style={`--cc-wash: ${accent.wash}; --cc-bar: ${accent.bar}; --cc-tilt: ${tilt};`}
               >
                 <span class="country-card-top">
@@ -135,7 +135,7 @@ const countrySparkTotal = countryEntries.reduce((n, e) => n + e.count, 0);
               <a
                 class="chip"
                 rel="prefetch"
-                href={`/tags/${tag}`}
+                href={`/tags/${tag}/`}
                 style={`
                   transform: rotate(${rot}deg);
                   font-size: ${isHeavy ? '1rem' : '0.875rem'};
@@ -184,7 +184,7 @@ const countrySparkTotal = countryEntries.reduce((n, e) => n + e.count, 0);
       <a class="btn btn-secondary" href="/#sparks" rel="prefetch">
         ← All Sparks
       </a>
-      <a class="btn btn-violet" href="/random" rel="prefetch">
+      <a class="btn btn-violet" href="/random/" rel="prefetch">
         🎲 Random Spark
       </a>
     </div>

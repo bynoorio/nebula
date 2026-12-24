@@ -1,0 +1,123 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { PERSON, PERSON_ID, SITE_URL, ECOSYSTEM_LINKS, SOCIAL_LINKS, withUtm } from '../lib/brand';
+import { countryTags } from '../lib/tagAr';
+
+const ideas = await getCollection('ideas');
+const countryCount = new Set(ideas.flatMap((i) => i.data.tags.filter((t) => countryTags.has(t)))).size;
+
+const tracks = [
+  {
+    icon: '🤖',
+    title: 'AI-Augmented Software Engineering',
+    desc: 'Staying valuable when code generation is free: judgment, verification and the new junior bar.',
+  },
+  {
+    icon: '🧩',
+    title: 'AI Agents & MCP Platforms',
+    desc: 'Production agentic workflows, MCP servers, skills and guardrails, from The Wizard.',
+  },
+  {
+    icon: '🎯',
+    title: 'Tech Careers & Interviews',
+    desc: 'CVs, LinkedIn, internships and technical interviews at Amazon and Expedia style loops.',
+  },
+  {
+    icon: '🎓',
+    title: 'University & Student Talks',
+    desc: 'Learning to program, the basics university skips, and side projects that actually launch.',
+  },
+];
+
+const profileJsonLd = {
+  '@type': 'ProfilePage',
+  '@id': `${SITE_URL}/about/#profile`,
+  url: `${SITE_URL}/about/`,
+  name: `About Nebula and ${PERSON.name}`,
+  mainEntity: { '@id': PERSON_ID },
+};
+---
+
+<Base
+  title="About Nebula and Mohammad Noor Abu Khlaif | bynoor.io"
+  description="Nebula is built by Mohammad Noor Abu Khlaif, software engineer and bilingual tech speaker in Amman. Talks, workshops, slide decks and projects."
+  activePath="/about/"
+  jsonLd={[profileJsonLd]}
+>
+  <header class="about-hero">
+    <div class="hero-tag-kicker" style="margin-bottom: var(--space-3);">
+      <span>👋</span>
+      <span>The builder behind Nebula</span>
+    </div>
+    <h1>Built by {PERSON.name}</h1>
+    <p class="about-ar" dir="rtl" lang="ar">مشروع نيبولا · بإشراف {PERSON.arabicName}</p>
+    <span class="about-stat">{ideas.length} sparks · {countryCount} countries · EN + AR</span>
+  </header>
+
+  <section class="about-identity" aria-labelledby="identity-heading">
+    <img class="about-photo" src={PERSON.image} alt={`Portrait of ${PERSON.name}`} width="220" height="220" loading="lazy" />
+    <div>
+      <h2 id="identity-heading" style="font-size: 1.5rem;">Engineer, speaker, educator</h2>
+      <ul class="about-facts">
+        <li>💼 Software Development Engineer III at Expedia Group (ex-Amazon)</li>
+        <li>🪄 Creator of The Wizard AI migration platform, Expedia Group AI Champion</li>
+        <li>▶️ Code with Noor: Arabic programming channel, 18.7K YouTube subscribers</li>
+        <li>📍 {PERSON.location} · English and Arabic</li>
+      </ul>
+      <p>
+        Nebula is a bilingual library of real startup teardowns, numbers and failure playbooks. I build it as a
+        side project and use it in talks as proof of work for what one engineer can ship with AI and the edge.
+      </p>
+      <div class="about-actions" style="margin-top: var(--space-4);">
+        <a class="btn btn-primary" href={withUtm(PERSON.speakingUrl, 'about', 'speaking')} target="_blank" rel="noopener">🎤 Speaking & Workshops →</a>
+        <a class="btn btn-secondary" href={withUtm(PERSON.connectUrl, 'about', 'connect')} target="_blank" rel="noopener">Book a call</a>
+        <a class="btn btn-secondary" href={withUtm(PERSON.url, 'about', 'hub')} target="_blank" rel="noopener">bynoor.io</a>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="about-section-title">Speaking & workshop tracks</h2>
+  <ul class="about-grid">
+    {tracks.map((t) => (
+      <li>
+        <a class="about-card" href={withUtm(PERSON.speakingUrl, 'about', 'tracks')} target="_blank" rel="noopener">
+          <span class="about-card-icon" aria-hidden="true">{t.icon}</span>
+          <span class="about-card-title">{t.title}</span>
+          <p class="about-card-desc">{t.desc}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <h2 class="about-section-title">The bynoor.io ecosystem</h2>
+  <ul class="about-grid">
+    {ECOSYSTEM_LINKS.map((l) => (
+      <li>
+        <a class="about-card" href={withUtm(l.url, 'about', l.campaign)} target="_blank" rel="noopener">
+          <span class="about-card-icon" aria-hidden="true">{l.icon}</span>
+          <span class="about-card-title">{l.label}</span>
+          <span class="about-card-ar" lang="ar" dir="rtl">{l.labelAr}</span>
+          <p class="about-card-desc">{l.shortDesc}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <h2 class="about-section-title">Connect everywhere</h2>
+  <ul class="about-pills">
+    {SOCIAL_LINKS.map((s) => (
+      <li><a class="chip" href={s.url} target="_blank" rel="me noopener">{s.label}</a></li>
+    ))}
+  </ul>
+
+  <h2 class="about-section-title">For builders & AI agents</h2>
+  <div class="about-machine">
+    <a href="/llms.txt">/llms.txt</a>
+    <a href="/llms-full.txt">/llms-full.txt</a>
+    <a href="/rss.xml">/rss.xml</a>
+    <a href="/sitemap.xml">/sitemap.xml</a>
+    <a href="/search-index.json">/search-index.json</a>
+    <a href={PERSON.llmsUrl} target="_blank" rel="noopener">bynoor.io/llms.txt</a>
+  </div>
+</Base>

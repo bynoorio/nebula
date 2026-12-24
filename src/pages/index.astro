@@ -121,7 +121,7 @@ const flashcards = ideas.map((idea) => ({
       <button class="filter-btn" data-filter="garage" type="button">
         Garage
       </button>
-      <a class="filter-btn" href="/tags" rel="prefetch" style="text-decoration: none;" title="Browse all countries and sectors">
+      <a class="filter-btn" href="/tags/" rel="prefetch" style="text-decoration: none;" title="Browse all countries and sectors">
         🧭 All categories →
       </a>
     </div>
@@ -192,7 +192,7 @@ const flashcards = ideas.map((idea) => ({
           <button class="btn btn-secondary btn-sm" id="fc-btn-copy" type="button">
             📋 Copy Spark
           </button>
-          <a class="btn btn-primary btn-sm" id="fc-btn-open" rel="prefetch" href={`/idea/${flashcards[0].slug}`}>
+          <a class="btn btn-primary btn-sm" id="fc-btn-open" rel="prefetch" href={`/idea/${flashcards[0].slug}/`}>
             Full Teardown ➔
           </a>
         </div>
@@ -307,7 +307,7 @@ const flashcards = ideas.map((idea) => ({
       }
 
       if (fcBtnOpen) {
-        fcBtnOpen.setAttribute('href', `/idea/${item.slug}`);
+        fcBtnOpen.setAttribute('href', `/idea/${item.slug}/`);
       }
 
       // Every shown card joins the surprise-me history (declared below;
@@ -337,7 +337,7 @@ const flashcards = ideas.map((idea) => ({
 
     fcBtnCopy?.addEventListener('click', () => {
       const item = allCards[fcIndex];
-      const text = `${item.title}\n\nEnglish: ${item.summary}\n\nعربي: ${item.summaryAr}\n\nPlaybook: ${item.whyItWorked || item.coreProblem}`;
+      const text = `${item.title}\n\nEnglish: ${item.summary}\n\nعربي: ${item.summaryAr}\n\nPlaybook: ${item.whyItWorked || item.coreProblem}\n\nRead full teardown: https://nebula.bynoor.io/idea/${item.slug}/\nCurated by Mohammad Noor (@bynoor.io) · https://bynoor.io/speaking/`;
       navigator.clipboard.writeText(text).then(() => {
         if (window.showSparkToast) {
           window.showSparkToast('Playbook copied! Go build · تم نسخ الفكرة');

@@ -1,18 +1,44 @@
 ---
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
+import {
+  PERSON,
+  SITE_URL,
+  ECOSYSTEM_LINKS,
+  SOCIAL_LINKS,
+  buildPersonSchema,
+  buildWebsiteSchema,
+  withUtm,
+} from '../lib/brand';
 
 interface Props {
   title?: string;
   description?: string;
   activePath?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  publishedTime?: string;
+  keywords?: string[];
+  jsonLd?: Record<string, unknown>[];
 }
 
 const {
-  title = 'Nebula — Real Startup Sparks & Playbooks',
+  title = 'Nebula | Real Startup Sparks & Playbooks by bynoor.io',
   description = 'Real startup sparks, numbers, and playbooks. Steal the ideas. Go build.',
   activePath = Astro.url.pathname,
+  ogType = 'website',
+  ogImage = `${SITE_URL}/og-nebula.png`,
+  publishedTime,
+  keywords = [],
+  jsonLd = [],
 } = Astro.props;
+
+const canonicalPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonicalUrl = new URL(canonicalPath, Astro.site || SITE_URL).toString();
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [buildPersonSchema(), buildWebsiteSchema(), ...jsonLd],
+};
 ---
 
 <!DOCTYPE html>
@@ -23,6 +49,42 @@ const {
     <meta name="description" content={description} />
     <meta name="theme-color" content="#FDF6EE" />
     <title>{title}</title>
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="author" content={PERSON.name} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
+
+    <meta property="og:site_name" content="Nebula" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_JO" />
+    {ogType === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {ogType === 'article' && <meta property="article:author" content={PERSON.url} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:creator" content="@mohnoor94" />
+
+    <link rel="author" href={PERSON.url} />
+    <link rel="me" href={PERSON.linkedin} />
+    <link rel="me" href={PERSON.instagram} />
+    <link rel="me" href="https://present.bynoor.io" />
+    <link rel="me" href={PERSON.youtube} />
+    <link rel="me" href={PERSON.github} />
+    <link rel="me" href={PERSON.x} />
+    <link rel="alternate" type="text/markdown" href={`${SITE_URL}/llms.txt`} title="Nebula AI Context and Catalog Summary" />
+    <link rel="alternate" type="text/markdown" href={`${SITE_URL}/llms-full.txt`} title="Nebula Full Startup Playbooks Catalog for LLMs" />
+    <link rel="alternate" type="text/markdown" href={PERSON.llmsUrl} title="Mohammad Noor Abu Khlaif: AI Profile and Speaker Summary" />
+    <link rel="alternate" type="application/rss+xml" href={`${SITE_URL}/rss.xml`} title="Nebula Startup Sparks RSS Feed" />
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <ClientRouter />
 
@@ -63,7 +125,7 @@ const {
           <span class="brand-mark" aria-hidden="true">✦</span>
           <div class="brand-text-block">
             <span class="brand-name">Nebula</span>
-            <span class="brand-kicker">Startup Sparks</span>
+            <span class="brand-kicker">by bynoor.io</span>
           </div>
         </a>
 
@@ -101,7 +163,7 @@ const {
           </a>
           <a
             class={`nav-link nav-link--roulette ${activePath === '/random' ? 'nav-link--active' : ''}`}
-            href="/random"
+            href="/random/"
             rel="prefetch"
             aria-current={activePath === '/random' ? 'page' : undefined}
           >
@@ -114,7 +176,7 @@ const {
           </a>
           <a
             class={`nav-link nav-link--explore ${activePath.startsWith('/tags') ? 'nav-link--active' : ''}`}
-            href="/tags"
+            href="/tags/"
             rel="prefetch"
             aria-current={activePath.startsWith('/tags') ? 'page' : undefined}
           >
@@ -122,6 +184,20 @@ const {
             <span class="nav-text">
               <span class="nav-title">Explore</span>
               <span class="nav-sub">Browse by country & sector</span>
+            </span>
+            <span class="nav-chevron" aria-hidden="true">→</span>
+          </a>
+
+          <a
+            class={`nav-link nav-link--about ${activePath.startsWith('/about') ? 'nav-link--active' : ''}`}
+            href="/about/"
+            rel="prefetch"
+            aria-current={activePath.startsWith('/about') ? 'page' : undefined}
+          >
+            <span class="nav-icon" aria-hidden="true">👋</span>
+            <span class="nav-text">
+              <span class="nav-title">About</span>
+              <span class="nav-sub">Builder, speaking & links</span>
             </span>
             <span class="nav-chevron" aria-hidden="true">→</span>
           </a>
@@ -242,32 +318,49 @@ const {
         <div class="footer-brand-summary">
           <h3 class="footer-brand-name">Nebula</h3>
           <p class="footer-brand-blurb">
-            Real startup sparks to inspire founders and builders.
+            Bilingual startup sparks, numbers, and failure playbooks. Curated by Mohammad Noor Abu Khlaif in Amman, Jordan.
           </p>
+          <ul class="footer-socials" aria-label="Connect with Mohammad Noor">
+            {SOCIAL_LINKS.map((s) => (
+              <li><a class="footer-social" href={s.url} target="_blank" rel="me noopener">{s.label}</a></li>
+            ))}
+          </ul>
         </div>
 
         <nav class="footer-col" aria-label="Explore">
           <h4 class="footer-heading">Explore</h4>
           <ul class="footer-link-list">
             <li><a class="footer-link" href="/#sparks" rel="prefetch">🔥 All Sparks</a></li>
-            <li><a class="footer-link" href="/random" rel="prefetch">🎲 Roulette</a></li>
-            <li><a class="footer-link" href="/tags" rel="prefetch">🧭 Explore</a></li>
+            <li><a class="footer-link" href="/random/" rel="prefetch">🎲 Roulette</a></li>
+            <li><a class="footer-link" href="/tags/" rel="prefetch">🧭 Explore</a></li>
+            <li><a class="footer-link" href="/about/" rel="prefetch">👋 About & Builder</a></li>
           </ul>
         </nav>
 
-        <nav class="footer-col" aria-label="Top playbooks">
-          <h4 class="footer-heading">Top Playbooks</h4>
+        <nav class="footer-col" aria-label="Playbooks and feeds">
+          <h4 class="footer-heading">Playbooks & Feeds</h4>
           <ul class="footer-link-list">
-            <li><a class="footer-link" href="/tags/fintech" rel="prefetch">💳 Fintech</a></li>
-            <li><a class="footer-link" href="/tags/unicorn" rel="prefetch">🦄 Unicorns</a></li>
-            <li><a class="footer-link" href="/tags/failure" rel="prefetch">💥 Failed</a></li>
+            <li><a class="footer-link" href="/tags/fintech/" rel="prefetch">💳 Fintech</a></li>
+            <li><a class="footer-link" href="/tags/unicorn/" rel="prefetch">🦄 Unicorns</a></li>
+            <li><a class="footer-link" href="/tags/failure/" rel="prefetch">💥 Failed</a></li>
+            <li><a class="footer-link" href="/rss.xml">📡 RSS Feed</a></li>
+            <li><a class="footer-link" href="/llms.txt">🤖 llms.txt</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-label="More by Noor">
+          <h4 class="footer-heading">More by Noor</h4>
+          <ul class="footer-link-list">
+            {ECOSYSTEM_LINKS.filter((l) => l.campaign !== 'youtube').map((l) => (
+              <li><a class="footer-link" href={withUtm(l.url, 'footer', 'ecosystem')} target="_blank" rel="noopener">{l.icon} {l.label}</a></li>
+            ))}
           </ul>
         </nav>
 
       </div>
 
       <div class="container footer-bottom">
-        <p class="footer-credit">© 2026 Nebula <span class="footer-credit-sep" aria-hidden="true">·</span> <span class="footer-credit-item">built with 💛 <a class="footer-credit-link" href="https://bynoor.io" target="_blank" rel="noopener">bynoor</a></span></p>
+        <p class="footer-credit">© 2026 Nebula <span class="footer-credit-sep" aria-hidden="true">·</span> <span class="footer-credit-item">Built by <a class="footer-credit-link" href={withUtm(PERSON.url, 'footer', 'credit')} target="_blank" rel="noopener">Mohammad Noor Abu Khlaif</a></span> <span class="footer-credit-sep" aria-hidden="true">·</span> <a class="footer-credit-link" href={withUtm(PERSON.speakingUrl, 'footer', 'speaking')} target="_blank" rel="noopener">Book a talk</a></p>
         <a class="footer-top-link" href="#main">↑ Top</a>
       </div>
     </footer>
@@ -676,7 +769,7 @@ const {
               if (idx === activeIndex) li.classList.add('is-active');
               var a = document.createElement('a');
               a.className = 'pal-link';
-              a.setAttribute('href', '/idea/' + item.slug);
+              a.setAttribute('href', '/idea/' + item.slug + '/');
               a.setAttribute('rel', 'prefetch');
               a.setAttribute('tabindex', '-1');
               var rowtop = document.createElement('span');
@@ -835,7 +928,7 @@ const {
 
         function goActive() {
           var pick = currentItems[activeIndex] || currentItems[0];
-          if (pick) window.location.href = '/idea/' + pick.slug;
+          if (pick) window.location.href = '/idea/' + pick.slug + '/';
         }
 
         function initPalette() {

@@ -1,4 +1,6 @@
 ---
+import { buildCopyAttribution } from '../lib/brand';
+
 interface Props {
   slug: string;
   title: string;
@@ -55,7 +57,7 @@ const statusClass = isFailure
 const eyebrow = [country, date].filter(Boolean).join(' · ');
 
 // Full playbook still travels on Copy — the card surface itself stays summary-only.
-const copyText = `${title}\n\nSummary: ${summary}\n\nعربي: ${summaryAr || ''}\n\nThe Move: ${whyItWorked || coreProblem || ''}`;
+const copyText = `${title}\n\nSummary: ${summary}\n\nعربي: ${summaryAr || ''}\n\nThe Move: ${whyItWorked || coreProblem || ''}${buildCopyAttribution(slug)}`;
 ---
 
 <div
@@ -96,7 +98,7 @@ const copyText = `${title}\n\nSummary: ${summary}\n\nعربي: ${summaryAr || ''
   )}
 
   <!-- English Title & Summary (stretched: whole card clicks through) -->
-  <a href={`/idea/${slug}`} rel="prefetch" class="card-stretched-link" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: var(--space-2);">
+  <a href={`/idea/${slug}/`} rel="prefetch" class="card-stretched-link" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: var(--space-2);">
     <h2>{title}</h2>
     <p class="card-summary">{summary}</p>
   </a>
@@ -132,7 +134,7 @@ const copyText = `${title}\n\nSummary: ${summary}\n\nعربي: ${summaryAr || ''
       <span>Copy</span>
     </button>
 
-    <a href={`/idea/${slug}`} rel="prefetch" class="card-read-link" style="text-decoration: none;">
+    <a href={`/idea/${slug}/`} rel="prefetch" class="card-read-link" style="text-decoration: none;">
       Read Story <span aria-hidden="true">➔</span>
     </a>
   </div>
