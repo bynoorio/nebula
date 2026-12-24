@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2026-08-12
 company: "Jahez"
 country: "Saudi Arabia"
-sector: "e-commerce/marketplace"
+sector: "ecommerce/marketplace"
 stage: "public"
 status: "operating"
 coreProblem: "Ordering food outside Riyadh meant patchy coverage, late couriers, and restaurants juggling phone orders with no delivery fleet."

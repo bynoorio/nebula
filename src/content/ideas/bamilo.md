@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2026-09-28
 company: "Bamilo"
 country: "Iran"
-sector: "e-commerce"
+sector: "ecommerce"
 stage: "closed"
 amountSource: "MISSING"
 valuationSource: "MISSING"

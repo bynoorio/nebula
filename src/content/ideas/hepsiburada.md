@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2026-05-07
 company: "Hepsiburada"
 country: "Turkey"
-sector: "e-commerce"
+sector: "ecommerce"
 stage: "public"
 founded: "2000"
 amountRaised: ""

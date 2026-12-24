@@ -231,3 +231,14 @@ export const countryEnMap: Record<string, string> = {
 // src/pages/tags/index.astro). No per-country color map: a hue must encode
 // something real (status does on idea cards), and country hues encoded
 // nothing while colliding with the status meanings.
+
+// Older idea files used hyphenated sector spellings that no longer have a
+// tag page. Map those leftovers onto the canonical tag.
+export const tagAliases: Record<string, string> = {
+  'e-commerce': 'ecommerce',
+};
+
+export function canonicalTag(value: string): string {
+  const key = (value || '').trim().toLowerCase();
+  return tagAliases[key] || key;
+}

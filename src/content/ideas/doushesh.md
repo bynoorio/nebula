@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2026-09-26
 company: "Doushesh"
 country: "Syria"
-sector: "e-commerce/marketplace"
+sector: "ecommerce/marketplace"
 stage: "pre-seed"
 founded: "2025"
 amountRaised: "Up to $480K via SAFE (MoU, tranches)"

@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2026-09-28
 company: "Meesho"
 country: "India"
-sector: "e-commerce"
+sector: "ecommerce"
 stage: "Late-stage (pre-IPO)"
 founded: "2015"
 amountRaised: "₹4,250 crore fresh + ₹2,600 crore OFS (reported)"

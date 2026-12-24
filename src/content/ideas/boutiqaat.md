@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2026-09-28
 company: "Boutiqaat"
 country: "Kuwait"
-sector: "e-commerce"
+sector: "ecommerce"
 founded: "2015"
 amountRaised: "$45M (Jan 2018)"
 amountSource: "Wamda"

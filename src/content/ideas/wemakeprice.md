@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2025-11-11
 company: "WeMakePrice"
 country: "South Korea"
-sector: "e-commerce"
+sector: "ecommerce"
 stage: "late-stage"
 amountRaised: ""
 amountSource: "MISSING"

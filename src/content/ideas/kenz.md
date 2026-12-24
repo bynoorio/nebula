@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2021-03-30
 company: "Kenz"
 country: "Palestine"
-sector: "e-commerce"
+sector: "ecommerce"
 stage: "Series A"
 founded: "2017"
 amountRaised: "Six-figure pre-Series A (Mar 2021)"

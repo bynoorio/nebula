@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2026-09-22
 company: "Sary"
 country: "Saudi Arabia"
-sector: "e-commerce/marketplace"
+sector: "ecommerce/marketplace"
 stage: "Series C"
 founded: "2018"
 amountRaised: "$75M Series C"

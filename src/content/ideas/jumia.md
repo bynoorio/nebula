@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2026-09-28
 company: "Jumia"
 country: "Nigeria"
-sector: "e-commerce"
+sector: "ecommerce"
 stage: "late-stage-public"
 founded: "2012"
 amountRaised: "$196M IPO (2019)"

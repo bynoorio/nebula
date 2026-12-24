@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2026-07-07
 company: "Carousell"
 country: "Singapore"
-sector: "e-commerce/marketplace"
+sector: "ecommerce/marketplace"
 stage: "late-stage"
 founded: "2012"
 amountRaised: "$100M investment (STIC, 2021)"

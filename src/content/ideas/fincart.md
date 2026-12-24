@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2026-09-26
 company: "Fincart"
 country: "Egypt"
-sector: "e-commerce/marketplace"
+sector: "ecommerce/marketplace"
 stage: "seed"
 founded: "2023"
 amountRaised: "$2.8M seed"

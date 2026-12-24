@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2026-08-06
 company: "MzadQatar"
 country: "Qatar"
-sector: "e-commerce/marketplace"
+sector: "ecommerce/marketplace"
 stage: ""
 founded: ""
 amountRaised: ""

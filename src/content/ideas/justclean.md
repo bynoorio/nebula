@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2026-09-28
 company: "JustClean"
 country: "Kuwait"
-sector: "e-commerce/marketplace"
+sector: "ecommerce/marketplace"
 stage: "Series B"
 amountRaised: "$6M round"
 amountSource: "Wamda"

@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
 import CreatorCallout from '../../components/CreatorCallout.astro';
 import { PERSON, PERSON_ID, SITE_URL, buildCopyAttribution, withUtm } from '../../lib/brand';
+import { canonicalTag } from '../../lib/tagAr';
 
 export async function getStaticPaths() {
   const ideas = await getCollection('ideas');
@@ -52,7 +53,7 @@ const currentSlug = idea.id.replace(/\.md$/, '');
 // Breadcrumb chips only link when a matching tag page exists;
 // otherwise render plain text so we never link to a 404.
 const allTags = new Set(allIdeas.flatMap((i) => i.data.tags));
-const sectorTag = (idea.data.sector || '').split('/')[0].toLowerCase();
+const sectorTag = canonicalTag((idea.data.sector || '').split('/')[0]);
 const countryTag = (idea.data.country || '').toLowerCase();
 
 const isFailure = idea.data.status === 'closed' || idea.data.status === 'failed' || idea.data.tags.includes('failure');

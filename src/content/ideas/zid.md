@@ -6,7 +6,7 @@ featured: false
 publishedAt: 2022-10-17
 company: "Zid"
 country: "Saudi Arabia"
-sector: "e-commerce"
+sector: "ecommerce"
 stage: "Series B"
 founded: "2017"
 amountRaised: "$50M Series B"
