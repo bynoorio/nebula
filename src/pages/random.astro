@@ -22,7 +22,7 @@ const sparksData = ideas.map((idea) => {
     status: idea.data.status || 'operating',
     country: idea.data.country || '',
     countryFlag: countryFlagMap[countryTag] || '',
-    countryHref: allTags.has(countryTag) ? `/tags/${countryTag}` : '',
+    countryHref: allTags.has(countryTag) ? `/tags/${countryTag}/` : '',
     tags: tags.filter((t) => !countryTags.has(t) && t !== sector).slice(0, 3),
     whyItWorked: idea.data.whyItWorked || idea.data.coreProblem || '',
     isFailure: idea.data.status === 'closed' || idea.data.status === 'failed' || idea.data.tags.includes('failure'),
@@ -36,7 +36,7 @@ const initialSpark = sparksData[initialIndex];
 ---
 
 <Base
-  title="Spark Roulette 🎲 — Nebula"
+  title="Spark Roulette | Nebula"
   description="Spin the startup roulette and get your next spark in seconds."
   activePath="/random"
 >
@@ -93,7 +93,7 @@ const initialSpark = sparksData[initialIndex];
           </a>
           <span id="spark-tags" style="display: contents;">
             {initialSpark.tags.map((tag) => (
-              <a class="chip" href={`/tags/${tag}`} rel="prefetch">#{tag}</a>
+              <a class="chip" href={`/tags/${tag}/`} rel="prefetch">#{tag}</a>
             ))}
           </span>
         </div>
@@ -138,7 +138,7 @@ const initialSpark = sparksData[initialIndex];
           🎰 Spin the Wheel
         </button>
         <div class="roulette-actions-sub">
-          <a class="btn btn-secondary btn-lg" id="btn-open" rel="prefetch" href={`/idea/${initialSpark.slug}`}>
+          <a class="btn btn-secondary btn-lg" id="btn-open" rel="prefetch" href={`/idea/${initialSpark.slug}/`}>
             Full Story ➔
           </a>
         </div>
@@ -256,7 +256,7 @@ const initialSpark = sparksData[initialIndex];
           const a = document.createElement('a');
           a.className = 'chip';
           a.textContent = `#${t}`;
-          a.setAttribute('href', `/tags/${t}`);
+          a.setAttribute('href', `/tags/${t}/`);
           a.setAttribute('rel', 'prefetch');
           tagsEl.appendChild(a);
         }
@@ -299,7 +299,7 @@ const initialSpark = sparksData[initialIndex];
             ? `Raised: ${item.amountRaised}`
             : 'Active Spark';
 
-        btnOpen.setAttribute('href', `/idea/${item.slug}`);
+        btnOpen.setAttribute('href', `/idea/${item.slug}/`);
 
         rolls++;
         if (rolls < totalRolls) {

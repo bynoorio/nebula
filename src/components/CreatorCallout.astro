@@ -1,0 +1,51 @@
+---
+import { PERSON, withUtm } from '../lib/brand';
+
+interface Props {
+  tags?: string[];
+  sector?: string;
+  country?: string;
+  slug?: string;
+}
+
+const { tags = [], sector = '', slug = '' } = Astro.props;
+
+const haystack = [...tags, sector].join(' ').toLowerCase();
+const isAi = /(^|[^a-z])(ai|agent|agents|llm|devtools|dev-tools|frontier|garage|saas|developer)([^a-z]|$)/.test(
+  haystack
+);
+
+const copy = isAi
+  ? {
+      kicker: 'Built by Mohammad Noor · AI & Engineering',
+      title: 'Want a live talk or workshop on AI-augmented engineering?',
+      ar: 'تبحث عن متحدث أو ورشة عمل في هندسة البرمجيات والذكاء الاصطناعي؟',
+      body: 'I build production AI platforms (The Wizard, Aura, Nebula) and run hands-on talks and workshops for engineering teams, universities, and conferences in English and Arabic.',
+    }
+  : {
+      kicker: 'Curated by Mohammad Noor · bynoor.io',
+      title: 'Bringing real engineering, AI & startup playbooks to your stage',
+      ar: 'محاضرات وورش عمل تقنية بالعربي والإنجليزي للجامعات والشركات والمؤتمرات',
+      body: 'SDE III at Expedia Group (ex-Amazon), AI Champion, and bilingual tech speaker in Amman & MENA. Explore talks, interactive slide decks, and engineering projects.',
+    };
+
+const utm = (url: string, campaign: string) => withUtm(url, 'teardown', campaign, slug || undefined);
+---
+
+<aside class="bn-creator-callout" aria-label="About the curator">
+  <span class="bn-callout-kicker">{copy.kicker}</span>
+  <h2 class="bn-callout-title">{copy.title}</h2>
+  <p class="bn-callout-ar" dir="rtl" lang="ar">{copy.ar}</p>
+  <p class="bn-callout-body">{copy.body}</p>
+  <div class="bn-callout-actions">
+    <a class="btn btn-primary btn-sm" href={utm(PERSON.speakingUrl, 'speaking')} target="_blank" rel="noopener">🎤 Book a Talk / Workshop →</a>
+    <a class="btn btn-secondary btn-sm" href={utm(PERSON.slidesUrl, 'slides')} target="_blank" rel="noopener">📽 Live Slide Decks</a>
+    <a class="btn btn-secondary btn-sm" href="/about/" rel="prefetch">✦ About & Projects</a>
+  </div>
+  <ul class="bn-callout-links">
+    <li><a href={utm(PERSON.url, 'hub')} target="_blank" rel="noopener">bynoor.io</a></li>
+    <li><a href={PERSON.linkedin} target="_blank" rel="me noopener">LinkedIn</a></li>
+    <li><a href={PERSON.instagram} target="_blank" rel="me noopener">Instagram @bynoor.io</a></li>
+    <li><a href={PERSON.youtube} target="_blank" rel="me noopener">YouTube (Code with Noor)</a></li>
+  </ul>
+</aside>
