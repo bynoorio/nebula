@@ -1,4 +1,6 @@
 ---
+import { PERSON, withUtm } from '../lib/brand';
+
 interface Props {
   count?: number;
 }
@@ -22,11 +24,14 @@ const { count = 0 } = Astro.props;
     <p class="hero-slim-lede">
       Wins, numbers, and failure lessons from real startups. Steal the spark worth building.
     </p>
+    <p class="hero-slim-byline">
+      Curated by <a href="/about/" rel="prefetch">Mohammad Noor</a> · <a href={withUtm(PERSON.speakingUrl, 'hero', 'speaking')} target="_blank" rel="noopener">Speaking & Talks ↗</a>
+    </p>
   </div>
 
   <div class="hero-slim-side">
     <a class="hero-slim-link" href="#sparks">↓ Browse</a>
-    <a class="hero-slim-link hero-slim-link--accent" href="/random" rel="prefetch"><span class="shuffle-dice" aria-hidden="true">🎲</span> Shuffle</a>
+    <a class="hero-slim-link hero-slim-link--accent" href="/random/" rel="prefetch"><span class="shuffle-dice" aria-hidden="true">🎲</span> Shuffle</a>
   </div>
 </section>
 

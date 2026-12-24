@@ -2,6 +2,8 @@
 import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
+import CreatorCallout from '../../components/CreatorCallout.astro';
+import { PERSON_ID, SITE_URL, buildCopyAttribution } from '../../lib/brand';
 
 export async function getStaticPaths() {
   const ideas = await getCollection('ideas');
@@ -108,7 +110,7 @@ const playbookCopyText = [
   idea.data.whyItWorked ? `\n\nThe Move: ${idea.data.whyItWorked}` : '',
   idea.data.challenges ? `\n\nThe Trap: ${idea.data.challenges}` : '',
   fundingBits.length ? `\n\n${fundingBits.join(' | ')}` : '',
-].join('');
+].join('') + buildCopyAttribution(currentSlug);
 
 const stealTake = [
   idea.data.whyItWorked ? `Steal: ${idea.data.whyItWorked}` : '',
@@ -126,21 +128,57 @@ const pillars = [
     ? { n: '03', badge: 'The Trap', title: 'Battle scars', text: idea.data.challenges, mod: 'iv2-pillar--trap' }
     : null,
 ].filter(Boolean);
+const canonicalIdeaUrl = `${SITE_URL}/idea/${currentSlug}/`;
+const articleJsonLd = {
+  '@type': 'Article',
+  '@id': `${canonicalIdeaUrl}#article`,
+  mainEntityOfPage: canonicalIdeaUrl,
+  headline: idea.data.title,
+  description: idea.data.summary,
+  datePublished: idea.data.publishedAt.toISOString(),
+  inLanguage: ['en', 'ar'],
+  author: { '@id': PERSON_ID },
+  publisher: { '@id': PERSON_ID },
+  keywords: idea.data.tags.join(', '),
+  about: hasCompany ? { '@type': 'Organization', name: clean(idea.data.company) } : undefined,
+  citation: idea.data.sources.map((s) => s.url),
+};
+const breadcrumbItems = [
+  { name: 'Home', url: `${SITE_URL}/` },
+  { name: 'Explore', url: `${SITE_URL}/tags/` },
+  ...(allTags.has(sectorTag) && hasSector
+    ? [{ name: idea.data.sector, url: `${SITE_URL}/tags/${sectorTag}/` }]
+    : []),
+  { name: idea.data.title, url: canonicalIdeaUrl },
+];
+const breadcrumbJsonLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbItems.map((b, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: b.name,
+    item: b.url,
+  })),
+};
 ---
 
 <Base
-  title={`${idea.data.title} — Nebula`}
+  title={`${idea.data.title} | Nebula`}
   description={idea.data.summary}
+  ogType="article"
+  publishedTime={idea.data.publishedAt.toISOString()}
+  keywords={idea.data.tags}
+  jsonLd={[articleJsonLd, breadcrumbJsonLd]}
 >
   <!-- Breadcrumb bar -->
   <nav class="iv2-crumb" aria-label="Breadcrumb">
     <a class="btn btn-secondary btn-sm" href="/#sparks" rel="prefetch">← All Sparks</a>
     <div class="iv2-crumb-mid">
       {hasSector && (allTags.has(sectorTag)
-        ? <a class="chip chip-sector" rel="prefetch" href={`/tags/${sectorTag}`}>{idea.data.sector}</a>
+        ? <a class="chip chip-sector" rel="prefetch" href={`/tags/${sectorTag}/`}>{idea.data.sector}</a>
         : <span class="chip chip-sector">{idea.data.sector}</span>)}
       {hasCountry && (allTags.has(countryTag)
-        ? <a class="iv2-crumb-loc iv2-crumb-loc--link" rel="prefetch" href={`/tags/${countryTag}`}>{idea.data.country}</a>
+        ? <a class="iv2-crumb-loc iv2-crumb-loc--link" rel="prefetch" href={`/tags/${countryTag}/`}>{idea.data.country}</a>
         : <span class="iv2-crumb-loc">{idea.data.country}</span>)}
       <span class="iv2-crumb-meta">{readingMinutes} min · {publishedStr}</span>
     </div>
@@ -199,7 +237,7 @@ const pillars = [
       Share
     </button>
     {nextSlug && (
-      <a class="btn btn-primary btn-sm iv2-actions-next" rel="prefetch" href={`/idea/${nextSlug}`}>
+      <a class="btn btn-primary btn-sm iv2-actions-next" rel="prefetch" href={`/idea/${nextSlug}/`}>
         Next →
       </a>
     )}
@@ -236,12 +274,14 @@ const pillars = [
             class="btn btn-secondary btn-sm iv2-steal-copy"
             type="button"
             id="iv2-copy-take"
-            data-text={`${idea.data.title} — ${stealTake}`}
+            data-text={`${idea.data.title}: ${stealTake}${buildCopyAttribution(currentSlug)}`}
           >
             Copy take
           </button>
         </aside>
       )}
+
+      <CreatorCallout tags={idea.data.tags} sector={idea.data.sector} country={idea.data.country} slug={currentSlug} />
     </div>
 
     <aside class="iv2-side" aria-label="Fact file">
@@ -273,7 +313,7 @@ const pillars = [
           <h2 class="iv2-card-title">Tags</h2>
           <ul class="chips" aria-label="Tags">
             {idea.data.tags.map((tag) => (
-              <li><a class="chip" rel="prefetch" href={`/tags/${tag}`}>#{tag}</a></li>
+              <li><a class="chip" rel="prefetch" href={`/tags/${tag}/`}>#{tag}</a></li>
             ))}
           </ul>
         </section>
@@ -302,18 +342,18 @@ const pillars = [
   <section class="iv2-explore" aria-label="Keep exploring">
     <div class="iv2-upnext">
       {prevSlug && (
-        <a class="iv2-upnext-card" rel="prefetch" href={`/idea/${prevSlug}`}>
+        <a class="iv2-upnext-card" rel="prefetch" href={`/idea/${prevSlug}/`}>
           <span class="iv2-upnext-kicker">← Previous</span>
           <span class="iv2-upnext-title">{prev.data.title}</span>
         </a>
       )}
       {nextSlug ? (
-        <a class="iv2-upnext-card iv2-upnext-card--next" rel="prefetch" href={`/idea/${nextSlug}`}>
+        <a class="iv2-upnext-card iv2-upnext-card--next" rel="prefetch" href={`/idea/${nextSlug}/`}>
           <span class="iv2-upnext-kicker">Up next →</span>
           <span class="iv2-upnext-title">{next.data.title}</span>
         </a>
       ) : (
-        <a class="iv2-upnext-card iv2-upnext-card--next" rel="prefetch" href="/random">
+        <a class="iv2-upnext-card iv2-upnext-card--next" rel="prefetch" href="/random/">
           <span class="iv2-upnext-kicker">Up next →</span>
           <span class="iv2-upnext-title">Spin the Roulette for one more spark</span>
         </a>
@@ -349,7 +389,7 @@ const pillars = [
 
     <div class="iv2-explore-actions">
       <a class="btn btn-secondary" href="/#sparks" rel="prefetch">All Sparks</a>
-      <a class="btn btn-violet" href="/random" rel="prefetch">Spin Roulette</a>
+      <a class="btn btn-violet" href="/random/" rel="prefetch">Spin Roulette</a>
     </div>
   </section>
 
@@ -396,7 +436,7 @@ const pillars = [
           if (!pool.length) return;
           document.body.classList.remove('is-menu-open');
           var pick = pool[Math.floor(Math.random() * pool.length)];
-          window.location.href = '/idea/' + pick;
+          window.location.href = '/idea/' + pick + '/';
         });
 
         if (!window.__bnIdeaKeys) {
@@ -406,11 +446,11 @@ const pillars = [
             if (tag === 'INPUT' || tag === 'TEXTAREA') return;
             if (e.key === 'ArrowRight' && window.__bnIdeaNext) {
               document.body.classList.remove('is-menu-open');
-              window.location.href = '/idea/' + window.__bnIdeaNext;
+              window.location.href = '/idea/' + window.__bnIdeaNext + '/';
             }
             if (e.key === 'ArrowLeft' && window.__bnIdeaPrev) {
               document.body.classList.remove('is-menu-open');
-              window.location.href = '/idea/' + window.__bnIdeaPrev;
+              window.location.href = '/idea/' + window.__bnIdeaPrev + '/';
             }
           });
         }
