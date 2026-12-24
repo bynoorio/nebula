@@ -3933,3 +3933,44 @@ a.about-card:hover {
 .about-machine a:hover {
   text-decoration: underline;
 }
+
+.iv2-article-byline {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin: 0 0 var(--space-5);
+}
+
+.iv2-article-byline a {
+  color: var(--color-coral-700);
+  text-decoration: none;
+}
+
+.iv2-article-byline a:hover {
+  text-decoration: underline;
+}
+
+.iv2-article-foot {
+  margin-top: var(--space-8);
+  padding-top: var(--space-4);
+  border-top: 2px dashed var(--border-default);
+}
+
+.iv2-article-foot p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0;
+  max-width: none;
+}
+
+.iv2-article-foot a {
+  color: var(--color-coral-700);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.iv2-article-foot a:hover {
+  text-decoration: underline;
+}
