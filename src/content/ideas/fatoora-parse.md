@@ -1,7 +1,7 @@
 ---
 title: "Fatoora Parse turns supplier invoices into ZATCA-ready e-invoices"
 summary: "A developer API two people could build that reads Arabic paper invoices and supplier PDFs and returns structured line items mapped to Saudi ZATCA Phase 2 e-invoice fields."
-tags: ["garage", "saudi arabia", "fintech", "saas"]
+tags: ["garage", "ksa", "fintech", "saas"]
 featured: false
 publishedAt: 2026-10-06
 country: "Saudi Arabia"

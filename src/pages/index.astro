@@ -37,26 +37,29 @@ const topSectors = [...sectorGroups.entries()]
   .sort((a, b) => b.count - a.count || a.key.localeCompare(b.key))
   .slice(0, 5);
 
-// Prepare serializable ideas array for client-side Flashcard mode
-const flashcards = ideas.map((idea) => ({
-  slug: idea.id.replace(/\.md$/, ''),
-  title: idea.data.title,
-  summary: idea.data.summary,
-  summaryAr: idea.data.summaryAr || '',
-  sector: idea.data.sector || '',
-  stage: idea.data.stage || '',
-  valuation: idea.data.valuation || '',
-  amountRaised: idea.data.amountRaised || '',
-  status: idea.data.status || 'operating',
-  coreProblem: idea.data.coreProblem || '',
-  whyItWorked: idea.data.whyItWorked || '',
-  challenges: idea.data.challenges || '',
-  isFailure: idea.data.status === 'closed' || idea.data.status === 'failed' || idea.data.tags.includes('failure'),
-  isUnicorn: idea.data.tags.includes('unicorn'),
-  isIdea: idea.data.status === 'idea',
-  isFrontier: idea.data.tags.includes('frontier'),
-  isGarage: idea.data.tags.includes('garage'),
-}));
+// Only the first flashcard is serialized into index.html for instant SSR.
+// The full deck is fetched lazily from /flashcards.json on Flashcard view.
+const firstIdea = ideas[0];
+const initialFlashcard = {
+  slug: firstIdea.id.replace(/\.md$/, ''),
+  title: firstIdea.data.title,
+  summary: firstIdea.data.summary,
+  summaryAr: firstIdea.data.summaryAr || '',
+  sector: firstIdea.data.sector || '',
+  stage: firstIdea.data.stage || '',
+  valuation: firstIdea.data.valuation || '',
+  amountRaised: firstIdea.data.amountRaised || '',
+  status: firstIdea.data.status || 'operating',
+  coreProblem: firstIdea.data.coreProblem || '',
+  whyItWorked: firstIdea.data.whyItWorked || '',
+  challenges: firstIdea.data.challenges || '',
+  isFailure: firstIdea.data.status === 'closed' || firstIdea.data.status === 'failed' || firstIdea.data.tags.includes('failure'),
+  isUnicorn: firstIdea.data.tags.includes('unicorn'),
+  isIdea: firstIdea.data.status === 'idea',
+  isFrontier: firstIdea.data.tags.includes('frontier'),
+  isGarage: firstIdea.data.tags.includes('garage'),
+};
+const totalIdeas = ideas.length;
 ---
 
 <Base>
@@ -143,7 +146,7 @@ const flashcards = ideas.map((idea) => ({
       </div>
 
       <h3 class="flashcard-title" id="fc-title">
-        {flashcards[0].title}
+        {initialFlashcard.title}
       </h3>
 
       <div class="flashcard-body-bilingual">
@@ -153,10 +156,10 @@ const flashcards = ideas.map((idea) => ({
             English Pitch
           </strong>
           <p id="fc-summary-en" style="font-size: 1.125rem; color: var(--text-primary); font-weight: 500; margin-bottom: var(--space-3);">
-            {flashcards[0].summary}
+            {initialFlashcard.summary}
           </p>
           <div style="font-size: 0.9375rem; color: var(--text-secondary);" id="fc-hook-en">
-            {flashcards[0].whyItWorked ? `The Move: ${flashcards[0].whyItWorked}` : flashcards[0].coreProblem}
+            {initialFlashcard.whyItWorked ? `The Move: ${initialFlashcard.whyItWorked}` : initialFlashcard.coreProblem}
           </div>
         </div>
 
@@ -166,10 +169,10 @@ const flashcards = ideas.map((idea) => ({
             الفكرة بالعربي
           </strong>
           <p id="fc-summary-ar" style="font-family: var(--font-arabic); font-size: 1.1875rem; color: var(--text-primary); font-weight: 800; margin-bottom: var(--space-3); line-height: 1.6;">
-            {flashcards[0].summaryAr}
+            {initialFlashcard.summaryAr}
           </p>
           <div style="font-family: var(--font-arabic); font-size: 0.9375rem; color: var(--text-secondary); font-weight: 700;" id="fc-hook-ar">
-            {flashcards[0].whyItWorked ? `سر النجاح: ${flashcards[0].whyItWorked}` : flashcards[0].coreProblem}
+            {initialFlashcard.whyItWorked ? `سر النجاح: ${initialFlashcard.whyItWorked}` : initialFlashcard.coreProblem}
           </div>
         </div>
       </div>
@@ -192,7 +195,7 @@ const flashcards = ideas.map((idea) => ({
           <button class="btn btn-secondary btn-sm" id="fc-btn-copy" type="button">
             📋 Copy Spark
           </button>
-          <a class="btn btn-primary btn-sm" id="fc-btn-open" rel="prefetch" href={`/idea/${flashcards[0].slug}/`}>
+          <a class="btn btn-primary btn-sm" id="fc-btn-open" rel="prefetch" href={`/idea/${initialFlashcard.slug}/`}>
             Full Teardown ➔
           </a>
         </div>
@@ -227,14 +230,38 @@ const flashcards = ideas.map((idea) => ({
   <LoadMore gridId="ideas-grid" pageSize={12} total={ideas.length} />
 
   <!-- Interactive Client-Side Script: Filter & Flashcard Controller -->
-  <script define:vars={{ flashcards }}>
+  <script define:vars={{ initialFlashcard, totalIdeas }}>
     function initSparks() {
       const gridRoot = document.getElementById('ideas-grid');
       if (!gridRoot || gridRoot.dataset.bnBound) return;
       gridRoot.dataset.bnBound = '1';
 
-      const allCards = flashcards;
+      let allCards = [initialFlashcard];
+      let deckLoaded = false;
+      let deckPromise = null;
       let fcIndex = 0;
+
+      function ensureDeck() {
+        if (deckLoaded) return Promise.resolve(allCards);
+        if (deckPromise) return deckPromise;
+        deckPromise = fetch('/flashcards.json')
+          .then((r) => {
+            if (!r.ok) throw new Error('flashcards ' + r.status);
+            return r.json();
+          })
+          .then((data) => {
+            if (Array.isArray(data) && data.length) {
+              allCards = data;
+              deckLoaded = true;
+            }
+            return allCards;
+          })
+          .catch(() => {
+            deckPromise = null;
+            return allCards;
+          });
+        return deckPromise;
+      }
 
     // View Switcher Elements
     const btnViewGrid = document.getElementById('view-mode-grid');
@@ -303,7 +330,7 @@ const flashcards = ideas.map((idea) => ({
       }
 
       if (fcCounter) {
-        fcCounter.textContent = `${fcIndex + 1} / ${allCards.length}`;
+        fcCounter.textContent = `${fcIndex + 1} / ${deckLoaded ? allCards.length : totalIdeas}`;
       }
 
       if (fcBtnOpen) {
@@ -315,8 +342,12 @@ const flashcards = ideas.map((idea) => ({
       noteSlug(item.slug);
     }
 
-    fcBtnNext?.addEventListener('click', () => renderFlashcard(fcIndex + 1));
-    fcBtnPrev?.addEventListener('click', () => renderFlashcard(fcIndex - 1));
+    fcBtnNext?.addEventListener('click', () => {
+      ensureDeck().then(() => renderFlashcard(fcIndex + 1));
+    });
+    fcBtnPrev?.addEventListener('click', () => {
+      ensureDeck().then(() => renderFlashcard(fcIndex - 1));
+    });
 
     // Surprise streak: in-memory history of the last 5 shown slugs so
     // 🎲 never repeats itself within the session (no localStorage).
@@ -328,11 +359,13 @@ const flashcards = ideas.map((idea) => ({
       while (recentSlugs.length > 5) recentSlugs.shift();
     }
     fcBtnRand?.addEventListener('click', () => {
-      if (!allCards.length) return;
-      const fresh = allCards.filter((c) => !recentSlugs.includes(c.slug));
-      const pool = fresh.length ? fresh : allCards;
-      const pick = pool[Math.floor(Math.random() * pool.length)];
-      renderFlashcard(allCards.indexOf(pick));
+      ensureDeck().then(() => {
+        if (!allCards.length) return;
+        const fresh = allCards.filter((c) => !recentSlugs.includes(c.slug));
+        const pool = fresh.length ? fresh : allCards;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        renderFlashcard(allCards.indexOf(pick));
+      });
     });
 
     fcBtnCopy?.addEventListener('click', () => {
@@ -362,6 +395,7 @@ const flashcards = ideas.map((idea) => ({
       gridContainer.classList.add('is-hidden');
       if (paginateControls) paginateControls.hidden = true;
       renderFlashcard(fcIndex);
+      ensureDeck().then(() => renderFlashcard(fcIndex));
     });
 
     // Grid Order: Newest first (default) / Random (keeps filter visibility)
