@@ -451,6 +451,16 @@ const graph = {
 
             document.addEventListener('click', function (e) {
               var target = e.target;
+              var copyBtn = target && target.closest ? target.closest('.btn-copy-spark') : null;
+              if (copyBtn) {
+                var txt = copyBtn.getAttribute('data-copy');
+                if (txt && navigator.clipboard && navigator.clipboard.writeText) {
+                  navigator.clipboard.writeText(txt).then(function () {
+                    if (window.showSparkToast) window.showSparkToast('Playbook copied! Go build.');
+                  });
+                }
+                return;
+              }
               var arSwitch = target && target.closest ? target.closest('[data-ar-toggle]') : null;
               if (arSwitch) {
                 e.preventDefault();

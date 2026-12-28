@@ -127,7 +127,6 @@ const copyText = `${title}\n\nSummary: ${summary}\n\nعربي: ${summaryAr || ''
       class="btn-copy-spark"
       type="button"
       data-copy={copyText}
-      onclick="navigator.clipboard.writeText(this.getAttribute('data-copy')).then(() => window.showSparkToast && window.showSparkToast('Playbook copied! Go build.'))"
       title="Copy spark playbook to clipboard"
     >
       <span>📋</span>

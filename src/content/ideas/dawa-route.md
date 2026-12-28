@@ -1,7 +1,7 @@
 ---
 title: "Dawa-Route sends prescription refills to the cheapest nearby pharmacy"
 summary: "A WhatsApp refill router for chronic patients: the patient photographs the prescription, a vision model reads what needs refilling, and the order goes to the cheapest nearby pharmacy with stock — delivery or pickup, no price-hunting phone calls."
-tags: ["garage", "saudi arabia", "healthtech"]
+tags: ["garage", "ksa", "healthtech"]
 featured: false
 publishedAt: 2026-10-06
 country: "Saudi Arabia"
