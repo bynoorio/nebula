@@ -20,6 +20,7 @@ interface Props {
   publishedTime?: string;
   keywords?: string[];
   jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
 }
 
 const {
@@ -31,6 +32,7 @@ const {
   publishedTime,
   keywords = [],
   jsonLd = [],
+  noindex = false,
 } = Astro.props;
 
 const canonicalPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
@@ -51,7 +53,7 @@ const graph = {
     <title>{title}</title>
     <link rel="canonical" href={canonicalUrl} />
     <meta name="author" content={PERSON.name} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
     {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
 
     <meta property="og:site_name" content="Nebula" />

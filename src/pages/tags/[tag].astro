@@ -21,12 +21,17 @@ const arName = tagArMap[tag] || '';
 const enName = countryEnMap[tag] || tag;
 const isCountry = countryTags.has(tag);
 const flag = countryFlagMap[tag] || '';
+const isThinTag = ideas.length < 3;
+const metaDescription = isCountry
+  ? `Explore ${ideas.length} startup teardowns, numbers, and playbooks from ${enName}${arName ? ` (${arName})` : ''} on Nebula.`
+  : `Explore ${ideas.length} #${tag}${arName ? ` (${arName})` : ''} startup teardowns, business models, and playbooks on Nebula.`;
 ---
 
 <Base
   title={`#${tag} Sparks (${ideas.length}) | Nebula`}
-  description={`Startup playbooks and ideas tagged #${tag}.`}
+  description={metaDescription}
   activePath="/tags"
+  noindex={isThinTag}
 >
   <div style="margin: var(--space-8) 0 var(--space-16);">
     <!-- Navigation Back -->
