@@ -13,12 +13,17 @@ export async function GET() {
     new Date(0)
   );
 
-  const tagNewest = new Map<string, Date>();
+  const tagMeta = new Map<string, { newest: Date; count: number }>();
   for (const idea of ideas) {
     for (const tag of idea.data.tags) {
-      const prev = tagNewest.get(tag);
-      if (!prev || idea.data.publishedAt.getTime() > prev.getTime()) {
-        tagNewest.set(tag, idea.data.publishedAt);
+      const prev = tagMeta.get(tag);
+      if (!prev) {
+        tagMeta.set(tag, { newest: idea.data.publishedAt, count: 1 });
+      } else {
+        prev.count += 1;
+        if (idea.data.publishedAt.getTime() > prev.newest.getTime()) {
+          prev.newest = idea.data.publishedAt;
+        }
       }
     }
   }
@@ -27,11 +32,11 @@ export async function GET() {
     { loc: `${SITE_URL}/`, lastmod: day(newest), priority: '1.0' },
     { loc: `${SITE_URL}/about/`, lastmod: day(newest), priority: '0.8' },
     { loc: `${SITE_URL}/tags/`, lastmod: day(newest), priority: '0.8' },
-    { loc: `${SITE_URL}/random/`, lastmod: day(newest), priority: '0.6' },
   ];
 
-  for (const [tag, d] of [...tagNewest.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
-    urls.push({ loc: `${SITE_URL}/tags/${tag}/`, lastmod: day(d), priority: '0.7' });
+  for (const [tag, meta] of [...tagMeta.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+    if (meta.count < 3) continue;
+    urls.push({ loc: `${SITE_URL}/tags/${tag}/`, lastmod: day(meta.newest), priority: '0.7' });
   }
   for (const idea of ideas) {
     urls.push({

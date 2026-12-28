@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Page Not Found | Nebula"
+  description="This page could not be found on Nebula."
+  noindex={true}
+>
+  <section style="text-align: center; padding: 5rem 1rem; max-width: 600px; margin: 0 auto;">
+    <p style="font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; margin: 0 0 0.75rem;">
+      404
+    </p>
+    <h1 style="font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 1rem;">Spark not found</h1>
+    <p style="margin: 0 0 2rem; font-size: 1.05rem; line-height: 1.6; opacity: 0.85;">
+      The page you are looking for does not exist or may have moved. Head back to browse all startup teardowns, explore by country and sector, or spin the roulette.
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;">
+      <a class="btn btn-primary" href="/#sparks" rel="prefetch">All Sparks</a>
+      <a class="btn btn-secondary" href="/tags/" rel="prefetch">Explore</a>
+      <a class="btn btn-secondary" href="/random/" rel="prefetch">Roulette</a>
+    </div>
+  </section>
+</Base>
