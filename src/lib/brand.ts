@@ -17,7 +17,7 @@ export const PERSON = {
     'bynoor.io',
   ],
   shortRole: 'SDE III at Expedia Group (ex-Amazon), AI Champion & Bilingual Tech Speaker',
-  jobTitle: 'Software Development Engineer III',
+  jobTitle: 'Software Development Engineer III | Tech Speaker & Workshop Trainer',
   location: 'Amman, Jordan',
   email: 'hi@bynoor.io',
   image: 'https://bynoor.io/profile-pic.webp',
