@@ -454,6 +454,20 @@ const graph = {
               var copyBtn = target && target.closest ? target.closest('.btn-copy-spark') : null;
               if (copyBtn) {
                 var txt = copyBtn.getAttribute('data-copy');
+                if (!txt) {
+                  var card = copyBtn.closest('.card');
+                  var slug = copyBtn.getAttribute('data-copy-slug') || '';
+                  var move = copyBtn.getAttribute('data-copy-move') || '';
+                  if (card && slug) {
+                    var titleEl = card.querySelector('h2');
+                    var summaryEl = card.querySelector('.card-summary');
+                    var arEl = card.querySelector('.card-arabic-box p');
+                    var title = titleEl ? titleEl.textContent.trim() : '';
+                    var summary = summaryEl ? summaryEl.textContent.trim() : '';
+                    var summaryAr = arEl ? arEl.textContent.trim() : '';
+                    txt = title + '\n\nSummary: ' + summary + '\n\nعربي: ' + summaryAr + '\n\nThe Move: ' + move + '\n\nRead full teardown: https://nebula.bynoor.io/idea/' + slug + '/\nCurated by Mohammad Noor (@bynoor.io) · https://bynoor.io/speaking/';
+                  }
+                }
                 if (txt && navigator.clipboard && navigator.clipboard.writeText) {
                   navigator.clipboard.writeText(txt).then(function () {
                     if (window.showSparkToast) window.showSparkToast('Playbook copied! Go build.');
