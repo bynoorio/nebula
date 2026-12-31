@@ -1,5 +1,4 @@
 ---
-import { buildCopyAttribution } from '../lib/brand';
 
 interface Props {
   slug: string;
@@ -55,9 +54,6 @@ const statusClass = isFailure
       : 'card--operating';
 
 const eyebrow = [country, date].filter(Boolean).join(' · ');
-
-// Full playbook still travels on Copy — the card surface itself stays summary-only.
-const copyText = `${title}\n\nSummary: ${summary}\n\nعربي: ${summaryAr || ''}\n\nThe Move: ${whyItWorked || coreProblem || ''}${buildCopyAttribution(slug)}`;
 ---
 
 <div
@@ -126,7 +122,8 @@ const copyText = `${title}\n\nSummary: ${summary}\n\nعربي: ${summaryAr || ''
     <button
       class="btn-copy-spark"
       type="button"
-      data-copy={copyText}
+      data-copy-slug={slug}
+      data-copy-move={whyItWorked || coreProblem || ''}
       title="Copy spark playbook to clipboard"
     >
       <span>📋</span>
